@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalacion y mantenimiento cuatrimestre</title>
+    <style>
+        /* Variables de colores minimalistas personalizados */
+        :root {
+            --bg-color: #e3f2fd; /* Celeste claro */
+            --text-color: #1a237e; /* Azul oscuro para contraste */
+            --card-bg: #ffffff;
+            --border-color: #bbdefb;
+            --accent-color: #0d47a1;
+            --hover-bg: #f1f8ff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #120924; /* Morado oscuro profundo */
+            --text-color: #f1f0f5; /* Blanco grisáceo */
+            --card-bg: #1d1136; /* Morado intermedio */
+            --border-color: #3b245e;
+            --accent-color: #d1b3ff; /* Morado claro/Pastel */
+            --hover-bg: #29184a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 2rem;
+            min-height: 100vh;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            font-weight: 400;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        #theme-toggle {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        #theme-toggle:hover {
+            background: var(--hover-bg);
+        }
+
+        /* Estilos del Acordeón (Meses interactivos) */
+        .accordion-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .month-btn {
+            background-color: var(--card-bg);
+            color: var(--accent-color);
+            cursor: pointer;
+            padding: 1.2rem;
+            width: 100%;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-btn:hover, .month-btn.active {
+            background-color: var(--hover-bg);
+        }
+
+        /* Icono de flecha para indicar expansión */
+        .month-btn::after {
+            content: '▼';
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .month-btn.active::after {
+            transform: rotate(180deg);
+        }
+
+        /* Contenido de los meses oculto por defecto */
+        .month-content {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0.5rem 0 1.5rem 0;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .month-content.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cajas de las fechas */
+        .week-box {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+        }
+
+        .week-title {
+            background-color: var(--hover-bg);
+            font-size: 0.9rem;
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Área editable */
+        .editable-content {
+            padding: 1rem;
+            min-height: 60px;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: text;
+            line-height: 1.6;
+        }
+
+        .editable-content ul, .editable-content ol {
+            padding-left: 1.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .editable-content:focus {
+            background-color: var(--hover-bg);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Instalacion y mantenimiento cuatrimestre</h1>
+        <p>Profesor: Romano Andres </p>
+        <button id="theme-toggle">🌙 Modo Oscuro</button>
+    </header>
+
+    <div class="accordion-container">
+        
+        <button class="month-btn">Marzo</button>
+        <div class="month-content">
+            <div class="week-box">
+                <div class="week-title">04/03 - 13/03</div>
+                <div class="editable-content" contenteditable="true" data-id="marzo-s1">
+                    <strong>Clase 1: Etapa de Diagnóstico</strong><br>
+                    Repaso de conceptos clave del año pasado:
+                    <ul>
+                        <li>Diferencias entre memoria RAM y ROM.</li>
+                        <li>Estructura del Sistema Operativo.</li>
+                        <li>Arquitectura y divisiones de la placa madre.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">Desde 20/03</div>
+                <div class="editable-content" contenteditable="true" data-id="marzo-s3">
+                    <strong>Diagrama de Funcionamiento Detallado del Ordenador y Conexiones:</strong>
+                    <ol>
+                        <li><strong>Entrada de Datos:</strong> Periféricos (teclado, mouse) envían datos al procesador.</li>
+                        <li><strong>Procesador (CPU):</strong> Ejecuta cálculos y procesa instrucciones del Sistema Operativo. Almacena en la RAM.</li>
+                        <li><strong>Memoria RAM:</strong> Almacenamiento volátil temporal de acceso rápido para la CPU.</li>
+                        <li><strong>Almacenamiento (HD/SSD):</strong> Almacenamiento permanente a largo plazo (SO, programas y archivos).</li>
+                        <li><strong>Tarjeta Gráfica:</strong> Procesa imágenes y video bajo órdenes de la CPU.</li>
+                        <li><strong>Salida de Datos:</strong> Envío de información procesada a la pantalla o impresora.</li>
+                        <li><strong>Sistema Operativo:</strong> Gestiona recursos de hardware y coordina programas.</li>
+                    </ol>
+                    <strong>Conexiones del sistema:</strong>
+                    <ul>
+                        <li>Procesador ➔ RAM</li>
+                        <li>Memoria RAM ➔ HD / SSD</li>
+                        <li>Procesador ➔ Tarjeta Gráfica</li>
+                        <li>Tarjeta Gráfica ➔ Pantalla</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">27/03</div>
+                <div class="editable-content" contenteditable="true" data-id="marzo-s4">
+                    <strong>Actividad Evaluativa:</strong><br>
+                    Desarrollo de un mapa conceptual detallado enfocado en las propiedades fundamentales del microprocesador: funcionalidad, compatibilidad y velocidad.
+                </div>
+            </div>
+        </div>
+
+        <button class="month-btn">Abril</button>
+        <div class="month-content">
+            <div class="week-box">
+                <div class="week-title">01/04</div>
+                <div class="editable-content" contenteditable="true" data-id="abril-s1">
+                    <strong>La Placa Madre a Detalle:</strong><br>
+                    Estudio en profundidad de los componentes integrados en el PCB:
+                    <ul>
+                        <li>Batería CMOS y BIOS/UEFI.</li>
+                        <li>Módulo de plataforma segura (TPM).</li>
+                        <li>Ranuras de expansión PCI Express.</li>
+                        <li>Conectores de alimentación ATX.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">08/04</div>
+                <div class="editable-content" contenteditable="true" data-id="abril-s2">
+                    <strong>Preparación y Hardware:</strong><br>
+                    Investigación guiada sobre los conectores del panel frontal del gabinete (CPU). Periodo de estudio intensivo del diagrama de funcionamiento general de cara a la evaluación.
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">15/04 - 17/04</div>
+                <div class="editable-content" contenteditable="true" data-id="abril-s3">
+                    <strong>15/04: Examen Oral General</strong> sobre todos los contenidos evaluados y defensa del diagrama.<br>
+                    Análisis de tipologías de almacenamiento en estado sólido (Discos SSD).<br><br>
+                    <strong>17/04: Inicio de Informes de Teoría</strong><br>
+                    Estructuras analíticas basadas en consignas y cuadros informativos variables (Item y Detalle):
+                    <ul>
+                        <li>Falla reportada, Hipótesis principal, Descarte, Método propuesto, Norma de seguridad y Solución técnica.</li>
+                        <li>Causa raíz, Solución inmediata, Solución definitiva.</li>
+                    </ul>
+                    <strong>Concepto técnico clave:</strong> POST (Power-On Self-Test).
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">22/04 - 29/04</div>
+                <div class="editable-content" contenteditable="true" data-id="abril-s4">
+                    <strong>22/04: Memorias de nueva generación:</strong> Características y diferencias de rendimiento entre tecnologías DDR4 y DDR5.<br><br>
+                    <strong>29/04: Arquitectura y Protección:</strong><br>
+                    Estudio de conceptos avanzados de rendimiento de hardware: Cuello de botella (Bottleneck) y Swapping (Memoria de intercambio virtuales). Introducción a las directrices de protección ambiental y de equipos (EPA).
+                </div>
+            </div>
+        </div>
+
+        <button class="month-btn">Mayo</button>
+        <div class="month-content">
+            <div class="week-box">
+                <div class="week-title">06/05 - 08/05</div>
+                <div class="editable-content" contenteditable="true" data-id="mayo-s1">
+                    <strong>06/05: Seguridad y Planificación Laboral:</strong><br>
+                    Cifrado total de memoria (TME), Ley Marco de Higiene y Seguridad 19.587, diseño estructural de planos de trabajo óptimos y cálculos lumínicos ambientales (LUX).<br><br>
+                    <strong>08/05: Fundamentos de Redes:</strong><br>
+                    Introducción a infraestructuras de Redes de Área Local (LAN), asignación de direcciones IP fijas y protocolo dinámico de configuración de host (DHCP).
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">27/05</div>
+                <div class="editable-content" contenteditable="true" data-id="mayo-s4">
+                    <strong>Evaluación Final de Cuatrimestre:</strong><br>
+                    Instancia formal de examen evaluativo para validar las competencias desarrolladas durante la primera mitad del año.
+                </div>
+            </div>
+        </div>
+
+        <button class="month-btn">Junio</button>
+        <div class="month-content">
+            <div class="week-box">
+                <div class="week-title">03/06</div>
+                <div class="editable-content" contenteditable="true" data-id="junio-s1">
+                    <strong>Evaluación Teórica Final:</strong><br>
+                    Cierre e integración teórica individual sobre los módulos prácticos aplicados a la instalación y el mantenimiento.
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">19/06</div>
+                <div class="editable-content" contenteditable="true" data-id="junio-s3">
+                    <strong>Lanzamiento del Trabajo Final Cuatrimestral:</strong><br>
+                    Consigna del proyecto integrador práctico. Creación de este mismo recurso digital interactivo en entorno web (HTML, CSS, JS) para estructurar y presentar todo el conocimiento acumulado en las asignaturas.
+                </div>
+            </div>
+            <div class="week-box">
+                <div class="week-title">Cierre</div>
+                <div class="editable-content" contenteditable="true" data-id="junio-s4">
+                    <strong>Entrega y Cierre del Cuatrimestre:</strong> Revisión del código fuente desarrollado y publicación del informe interactivo.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- LÓGICA DEL DARK / LIGHT MODE ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                themeToggleBtn.textContent = '☀️ Modo Claro';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.textContent = '🌙 Modo Oscuro';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.textContent = '☀️ Modo Claro';
+            }
+        });
+
+        // --- LÓGICA DEL ACORDEÓN (Desplegar meses) ---
+        const monthButtons = document.querySelectorAll('.month-btn');
+
+        monthButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Alternar la clase 'active' en el botón pulsado
+                button.classList.toggle('active');
+                
+                // Seleccionar el div de contenido justo debajo del botón
+                const content = button.nextElementSibling;
+                
+                // Alternar la clase 'active' para mostrar/ocultar
+                content.classList.toggle('active');
+            });
+        });
+
+        // --- LÓGICA PARA GUARDAR LOS TEXTOS EN LOCALSTORAGE ---
+        const editableBoxes = document.querySelectorAll('.editable-content');
+
+        editableBoxes.forEach(box => {
+            const id = box.getAttribute('data-id');
+            const savedContent = localStorage.getItem(id);
+            
+            if (savedContent) {
+                box.innerHTML = savedContent;
+            }
+
+            box.addEventListener('input', () => {
+                localStorage.setItem(id, box.innerHTML);
+            });
+        });
+    </script>
+    
+</body>
+<body>
+    <footer><p>Pagina hecha por Saucedo Parra Thiago Benjamin de 5 1ra</p>
+</body>
+</html>
